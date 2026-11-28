@@ -119,7 +119,7 @@ The fonts of the site and of the Forgejo theme have a license that does not allo
 | `compose.local.yaml` | The changes for the local test. |
 | `justfile` | All the commands. `just` lists them. |
 | `images/` | One Dockerfile for each of my apps. |
-| `scripts/` | The scripts that clone the sources of the apps, build their images and ship them, and the script that registers the Forgejo runner. |
+| `scripts/` | The scripts that clone the sources of the apps, build their images and ship them, the script that registers the Forgejo runner, and the script that installs my dotfiles on ronron (`just dotfiles`). |
 | `forgejo/` | A git submodule: [tom/forgejo](https://git.tomplanche.com/tom/forgejo), the theme and the templates of Forgejo. |
 | `forgejo-runner/` | The config of the Forgejo runner. |
 | `grafana/` | The data source and the dashboards of Grafana. |
@@ -133,4 +133,5 @@ The fonts of the site and of the Forgejo theme have a license that does not allo
 
 - [hetzner-docker](https://git.tomplanche.com/tom/hetzner-docker): the stack of the VPS: the sites of Caddy, the Beszel hub and vmagent.
 - [tom/forgejo](https://git.tomplanche.com/tom/forgejo): the theme of Forgejo.
+- [tom/dotfiles](https://git.tomplanche.com/tom/dotfiles): my shell environment (fish, starship, Zellij, git), managed with chezmoi. `just dotfiles` installs it on ronron.
 - [vps-back](https://github.com/TomPlanche/vps-back), [portfolio-v222](https://github.com/TomPlanche/portfolio-v222), [atkuzu](https://tangled.org/tomplanche.com/atkuzu), [hairball](https://git.tomplanche.com/tom/hairball): the apps.

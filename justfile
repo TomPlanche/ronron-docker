@@ -174,6 +174,10 @@ ship +services: _need-ronron
 runner-register: _need-ronron
     {{on_stack}} 'cd {{stack_dir}} && git pull --ff-only && bash scripts/runner-register.sh'
 
+# Install or update my dotfiles (tom/dotfiles) on ronron with chezmoi: clone in ~/dotfiles, chezmoi in ~/.local/bin [local or ronron]
+dotfiles: _need-ronron
+    {{on_stack_tty}} 'cd {{stack_dir}} && git pull --ff-only && bash scripts/dotfiles.sh'
+
 # Write the missing dailies of atkuzu into data/atkuzu/daily on ronron [local or ronron]
 publish-daily: _need-ronron
     {{on_stack}} 'cd {{stack_dir}} && docker compose run --rm atkuzu-daily'
