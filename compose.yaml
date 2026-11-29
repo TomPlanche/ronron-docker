@@ -143,9 +143,10 @@ services:
 
       # A banner on each clone and fetch, over HTTPS and SSH: git upload-pack
       # runs this script in place of git pack-objects, and the client shows
-      # its stderr (one file of forgejo-banner/banners/, at random) with the
-      # prefix "remote:". Git reads this option only from the global config,
-      # which Forgejo writes from the section git.config.
+      # its stderr with the prefix "remote:": the file .forgejo/banner.txt of
+      # the repository, else one file of forgejo-banner/banners/, at random.
+      # Git reads this option only from the global config, which Forgejo
+      # writes from the section git.config.
       FORGEJO__git.config__uploadpack.packObjectsHook: /etc/forgejo-banner/pack-objects-hook.sh
 
       FORGEJO__other__SHOW_FOOTER_POWERED_BY: "false"
