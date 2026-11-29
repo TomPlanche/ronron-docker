@@ -141,6 +141,13 @@ services:
       FORGEJO__git.timeout__CLONE: "3600"
       FORGEJO__git.timeout__PULL: "3600"
 
+      # A banner on each clone and fetch, over HTTPS and SSH: git upload-pack
+      # runs this script in place of git pack-objects, and the client shows
+      # its stderr (one file of forgejo-banner/banners/, at random) with the
+      # prefix "remote:". Git reads this option only from the global config,
+      # which Forgejo writes from the section git.config.
+      FORGEJO__git.config__uploadpack.packObjectsHook: /etc/forgejo-banner/pack-objects-hook.sh
+
       FORGEJO__other__SHOW_FOOTER_POWERED_BY: "false"
       FORGEJO__other__SHOW_FOOTER_TEMPLATE_LOAD_TIME: "true"
       FORGEJO__other__SHOW_FOOTER_VERSION: "true"
@@ -166,6 +173,7 @@ services:
       # With the fonts of the theme in custom/public/assets/fonts: the
       # repository forgejo ignores them (license), so copy them there.
       - ./forgejo/custom/public:/data/gitea/public:ro
+      - ./forgejo-banner:/etc/forgejo-banner:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       # LAN and WireGuard. IPv4 only: Docker bypasses ufw, and a bare port

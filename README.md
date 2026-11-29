@@ -43,7 +43,7 @@ flowchart LR
 |---------|------|--------|
 | [Immich](https://immich.app) | The photo and video library. | Public, through the VPS. LAN. |
 | [Paperless-ngx](https://docs.paperless-ngx.com) | The document archive. | WireGuard only. |
-| [Forgejo](https://forgejo.org) | The git server ([git.tomplanche.com](https://git.tomplanche.com)), with my theme. | Public, through the VPS (web and SSH). LAN. |
+| [Forgejo](https://forgejo.org) | The git server ([git.tomplanche.com](https://git.tomplanche.com)), with my theme, and a banner on each clone and fetch (`forgejo-banner/`). | Public, through the VPS (web and SSH). LAN. |
 | [Forgejo Runner](https://forgejo.org/docs/latest/admin/actions/) | Runs the jobs of the Forgejo Actions workflows (CI), in containers of its own Docker-in-Docker. | None: it connects to Forgejo. |
 | [Beszel](https://beszel.dev) agent | Sends the CPU, RAM, disk, network, temperature, GPU and container stats of ronron to the Beszel hub. | WireGuard only. |
 | [VictoriaMetrics](https://victoriametrics.com) | Stores the metrics that vmagent sends, for 1 year. | WireGuard only. |
