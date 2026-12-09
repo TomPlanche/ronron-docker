@@ -246,6 +246,11 @@ services:
       - forgejo-runner-docker:/var/lib/docker
     cpus: 8
     mem_limit: 12g
+    # Public DNS servers for the jobs. Without them, Docker sends the queries
+    # to the servers of the host: the box (192.168.1.254) first. When the
+    # route to the box goes over the wifi, these queries time out and the
+    # jobs fail (curl: Failed to connect to sh.rustup.rs).
+    dns: [1.1.1.1, 9.9.9.9]
     healthcheck:
       test: ["CMD", "docker", "--host=unix:///run/dind/docker.sock", "info"]
       interval: 60s
