@@ -28,6 +28,12 @@ enabled = false
 identifier = "tomplanche.com"
 app_password_env = "BSKY_APP_PASSWORD"
 
+[[gitea]]
+name = "self-hosted-forge"
+url = "https://git.tomplanche.com"
+user = "tom"
+mirror = false
+
 [github]
 user = "TomPlanche"
 token_env = "GITHUB_TOKEN"
