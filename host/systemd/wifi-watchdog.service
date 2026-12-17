@@ -1,0 +1,9 @@
+[Unit]
+Description=Test UDP over the wifi fallback (wlo1) and reconnect it if it is broken
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/wifi-watchdog
+SyslogIdentifier=wifi-watchdog

@@ -3,7 +3,7 @@
 # - The env files are env/*.env.example, with test values.
 # - The images of the apps have the architecture of the Mac (`just build`).
 # - The ports listen on 127.0.0.1, with no WireGuard address. Paperless is on
-#   port 8010 and Forgejo on port 3010, so that the local test of hetzner-docker
+#   port 8010 and Forgejo on port 3010, so that the local test of gouttiere-docker
 #   (ports 8000 and 3000) can run at the same time.
 # - No Intel GPU: Immich transcodes on the CPU.
 # - immich-machine-learning (a large image), beszel-agent (it needs the hub)

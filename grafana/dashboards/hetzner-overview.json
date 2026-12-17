@@ -1,7 +1,7 @@
 {
   "uid": "hetzner-overview",
   "title": "Hetzner: HTTP and security",
-  "description": "The sites behind the Caddy of the Hetzner VPS, and CrowdSec. The vmagent of hetzner-docker sends these metrics.",
+  "description": "The sites behind the Caddy of the Hetzner VPS, and CrowdSec. The vmagent of gouttiere-docker sends these metrics.",
   "tags": ["hetzner", "caddy", "crowdsec"],
   "timezone": "browser",
   "editable": true,
@@ -203,7 +203,7 @@
       "id": 6,
       "type": "stat",
       "title": "Targets down",
-      "description": "The scrape targets of vmagent (vmagent/scrape.yaml of hetzner-docker) that do not answer.",
+      "description": "The scrape targets of vmagent (vmagent/scrape.yaml of gouttiere-docker) that do not answer.",
       "datasource": { "type": "prometheus", "uid": "victoriametrics" },
       "gridPos": { "x": 20, "y": 0, "w": 4, "h": 4 },
       "fieldConfig": {

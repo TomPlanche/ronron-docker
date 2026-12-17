@@ -6,7 +6,7 @@ This repository shows my setup. It is not a template: it depends on my servers, 
 
 ## Architecture
 
-A Hetzner VPS is the public entry. Its Caddy sends each public name to a port of ronron, over WireGuard (`wg0`). The VPS also runs the Beszel hub and vmagent, which collect the stats and the metrics of the servers ([hetzner-docker](https://git.tomplanche.com/tom/hetzner-docker)).
+A Hetzner VPS is the public entry. Its Caddy sends each public name to a port of ronron, over WireGuard (`wg0`). The VPS also runs the Beszel hub and vmagent, which collect the stats and the metrics of the servers ([gouttiere-docker](https://git.tomplanche.com/tom/gouttiere-docker)).
 
 ```mermaid
 flowchart LR
@@ -65,6 +65,8 @@ Immich also runs its machine learning container, a Valkey and a Postgres. Paperl
 - The `0.0.0.0` ports are IPv4 only. Docker goes around ufw, and a port without an address also listens on IPv6.
 - Docker starts after WireGuard (a systemd drop-in in `host/`), so the containers can listen on `10.10.0.4`.
 - Each app has its own Docker network. The containers of one app cannot reach the containers of another app.
+- The wifi (`wlo1`) is the fallback link when the Ethernet cable is out. Its routes have metric 3000, so all the traffic uses the cable when the cable is in. `host/network/wlo1` is its ifupdown config.
+- After some days, the wifi session can lose about half of the UDP replies, WireGuard included, while ping still works. A reconnect of the wifi repairs it. Every 5 minutes, `host/wifi-watchdog` sends 10 DNS queries to the box through `wlo1` only. If more than 3 replies are lost, the script reconnects the wifi. The test also works when the cable is in, so the fallback is ready before the cable goes out.
 
 ### Images
 
@@ -72,7 +74,7 @@ Immich also runs its machine learning container, a Valkey and a Postgres. Paperl
 - `just updates` asks the registries for the new versions of the upstream images, and `just updates --write` puts the new versions of the same major into `compose.yaml`. A new major version is only shown: it can need changes.
 - ronron builds the images of my apps from their sources, with the Dockerfiles of `images/`. A new commit of an app needs no change in this repository: `just ship <service>` gets the sources and builds the image again.
 - Before each build, `just ship` tags the current image as `<image>-previous`. A rollback is one `docker tag`.
-- site and vps-back also have a standby copy on the VPS, on the same commits. When ronron does not answer, the Caddy of the VPS sends their requests to this copy ([hetzner-docker](https://git.tomplanche.com/tom/hetzner-docker)).
+- site and vps-back also have a standby copy on the VPS, on the same commits. When ronron does not answer, the Caddy of the VPS sends their requests to this copy ([gouttiere-docker](https://git.tomplanche.com/tom/gouttiere-docker)).
 
 ### CI
 
@@ -124,14 +126,14 @@ The fonts of the site and of the Forgejo theme have a license that does not allo
 | `forgejo-runner/` | The config of the Forgejo runner. |
 | `grafana/` | The data source and the dashboards of Grafana. |
 | `hairball/` | The config of hairball. It holds no secret. |
-| `host/` | The files for the host: the systemd drop-in of Docker, the backup script and its units. |
+| `host/` | The files for the host: the systemd drop-in of Docker, the backup script and its units, the wifi watchdog and its units, the ifupdown config of the wifi. |
 | `env/*.env.example` | The keys of each env file. The real env files are not in git. |
 
 `data/` (the data of the services) and `src/` (the sources of the apps) are not in git.
 
 ## Related repositories
 
-- [hetzner-docker](https://git.tomplanche.com/tom/hetzner-docker): the stack of the VPS: the sites of Caddy, the Beszel hub and vmagent.
+- [gouttiere-docker](https://git.tomplanche.com/tom/gouttiere-docker): the stack of the VPS: the sites of Caddy, the Beszel hub and vmagent.
 - [tom/forgejo](https://git.tomplanche.com/tom/forgejo): the theme of Forgejo.
 - [tom/dotfiles](https://git.tomplanche.com/tom/dotfiles): my shell environment (fish, starship, Zellij, git), managed with chezmoi. `just dotfiles` installs it on ronron.
 - [vps-back](https://github.com/TomPlanche/vps-back), [portfolio-v222](https://github.com/TomPlanche/portfolio-v222), [atkuzu](https://tangled.org/tomplanche.com/atkuzu), [hairball](https://git.tomplanche.com/tom/hairball): the apps.

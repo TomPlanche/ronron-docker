@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Wifi watchdog of ronron: wlo1 is the fallback link when the Ethernet cable is out.
+# After some days, the wifi session of the Intel AX211 with the Bbox can lose about
+# half of the UDP replies (WireGuard included), while ICMP still works. A reconnect
+# of the wifi repairs it. This script sends DNS queries to the box through wlo1 only,
+# so the test also works when the cable is in, and reconnects the wifi if too many
+# replies are lost.
+set -u
+
+iface=wlo1
+box=192.168.1.254
+queries=10
+max_lost=3
+
+# Prints the number of lost replies, out of $queries.
+lost() {
+  python3 - "$iface" "$box" "$queries" <<'EOF'
+import random, socket, struct, sys, time
+iface, box, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+lost = 0
+for _ in range(n):
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE, iface.encode() + b"\0")
+    s.settimeout(1.0)
+    tid = random.randint(0, 65535)
+    query = struct.pack(">HHHHHH", tid, 0x0100, 1, 0, 0, 0) + b"\x07example\x03com\x00" + struct.pack(">HH", 1, 1)
+    try:
+        s.sendto(query, (box, 53))
+        reply, _ = s.recvfrom(512)
+        if reply[:2] != query[:2]:
+            lost += 1
+    except OSError:
+        lost += 1
+    s.close()
+    time.sleep(0.2)
+print(lost)
+EOF
+}
+
+# Waits until wlo1 is associated and has its address again.
+wait_wifi() {
+  for _ in $(seq 1 30); do
+    # operstate is "up" only when wpa_supplicant has finished the association.
+    if [[ $(cat "/sys/class/net/$iface/operstate" 2>/dev/null) == up ]] && ip -4 addr show "$iface" | grep -q 'inet '; then
+      sleep 3
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+# Do nothing when ifupdown does not manage wlo1 (interface down on purpose).
+if ! ifquery --state "$iface" >/dev/null 2>&1; then
+  exit 0
+fi
+
+n=$(lost)
+if (( n <= max_lost )); then
+  exit 0
+fi
+
+echo "$iface: $n/$queries UDP replies lost, reconnecting the wifi"
+ifdown "$iface"
+sleep 2
+ifup "$iface"
+if ! wait_wifi; then
+  echo "$iface: no association after the reconnect"
+  exit 1
+fi
+n=$(lost)
+echo "$iface: after the reconnect, $n/$queries UDP replies lost"
+(( n <= max_lost ))

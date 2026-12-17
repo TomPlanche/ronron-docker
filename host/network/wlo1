@@ -1,0 +1,14 @@
+# Wi-Fi fallback for enp3s0: IPv4 only, lower route priority (higher metric).
+# Static: ronron is the LAN DHCP server (Pi-hole), it cannot lease from itself.
+allow-hotplug wlo1
+iface wlo1 inet static
+    address 192.168.1.83/24
+    gateway 192.168.1.254
+    wpa-conf /etc/wpa_supplicant/wlo1.conf
+    metric 3000
+    pre-up sysctl -q -w net.ipv6.conf.$IFACE.disable_ipv6=1
+    # "metric" above applies to the default route only. The kernel adds the LAN
+    # route with metric 0, so LAN traffic used the wifi even with the cable in.
+    # Give the LAN route the same low priority as the default route.
+    post-up ip route del 192.168.1.0/24 dev $IFACE proto kernel metric 0 || true
+    post-up ip route replace 192.168.1.0/24 dev $IFACE src 192.168.1.83 metric 3000

@@ -98,7 +98,7 @@ local-test: _local-machine
     check "grafana: query to victoriametrics" 200 "http://127.0.0.1:3031/api/datasources/proxy/uid/victoriametrics/api/v1/query?query=vm_app_version" '"status":"success"' "${grafana[@]}"
     # The apps, on their own ports. In production, the Caddy of the VPS adds the
     # routes (tomplanche.com/api/ to vps-back, for example): the local test of
-    # hetzner-docker checks them.
+    # gouttiere-docker checks them.
     check "vps-back: root" 200 http://127.0.0.1:8100/ "Hello"
     # A file in the mounted static directory, served under /static/.
     mkdir -p data/vps-back/static
@@ -168,7 +168,7 @@ deploy *services: _need-ronron
 # Update this repository on ronron, build the images of apps there and start them: `just ship site next-site`. site and vps-back have a standby copy on the VPS: update it after [local or ronron]
 ship +services: _need-ronron
     {{on_stack}} 'cd {{stack_dir}} && git pull --ff-only && bash scripts/ship.sh {{services}}'
-    @case " {{services}} " in *" site "* | *" vps-back "*) echo "reminder: update the standby copies on the VPS: just standby, in hetzner-docker" ;; esac
+    @case " {{services}} " in *" site "* | *" vps-back "*) echo "reminder: update the standby copies on the VPS: just standby, in gouttiere-docker" ;; esac
 
 # Make the token of forgejo-runner if it is missing, and register the runner in Forgejo [local or ronron]
 runner-register: _need-ronron
