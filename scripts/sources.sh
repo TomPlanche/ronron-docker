@@ -21,7 +21,7 @@ clone() {  # clone <directory> <repository> <branch>
 init() {
     mkdir -p src
     clone vps-back https://github.com/TomPlanche/vps-back.git main
-    clone site https://github.com/TomPlanche/portfolio-v222.git main
+    clone site https://git.tomplanche.com/tom/portfolio-v222.git main
     clone atkuzu https://tangled.org/tomplanche.com/atkuzu main
     clone diapason https://git.tomplanche.com/tom/diapason.git main
     clone hairball https://git.tomplanche.com/tom/hairball.git main
