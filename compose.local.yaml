@@ -78,6 +78,10 @@ services:
     ports: !override
       - 127.0.0.1:3102:3000
 
+  diapason:
+    ports: !override
+      - 127.0.0.1:3103:3000
+
   atkuzu-daily:
     env_file: !override
       - env/atkuzu-daily.env.example

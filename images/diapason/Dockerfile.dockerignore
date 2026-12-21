@@ -1,0 +1,10 @@
+.git
+node_modules
+build
+.svelte-kit
+test-results
+deploy
+docs
+plan.md
+.env
+.env.*

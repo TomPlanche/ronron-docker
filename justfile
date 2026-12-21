@@ -1,6 +1,6 @@
 # ronron-docker: the Docker stack of ronron, the home server (Immich,
 # Paperless, Forgejo, Beszel agent, VictoriaMetrics and Grafana, and the apps
-# of the public sites: vps-back, site, next-site, atkuzu, hairball).
+# of the public sites: vps-back, site, next-site, atkuzu, diapason, hairball).
 #
 # [local] recipes run on the local machine: test the stack before a deploy.
 # [local or ronron] recipes act on the stack of ronron: over SSH from the local
@@ -45,7 +45,7 @@ build *services: _local-machine
 
 # Build the apps and start the stack locally, then wait for the health checks [local]
 local-up: build
-    {{local}} up -d --wait --remove-orphans immich-server paperless forgejo victoriametrics grafana vps-back site next-site atkuzu
+    {{local}} up -d --wait --remove-orphans immich-server paperless forgejo victoriametrics grafana vps-back site next-site atkuzu diapason
 
 # Check the local stack [local]
 local-test: _local-machine
@@ -114,6 +114,12 @@ local-test: _local-machine
     check "atkuzu: home page" 200 http://127.0.0.1:3102/ "<html"
     check "atkuzu: static file" 200 http://127.0.0.1:3102/_app/version.json '"version"'
     check "atkuzu: login page (form action)" 200 http://127.0.0.1:3102/login "<html"
+    check "diapason: home page" 200 http://127.0.0.1:3103/ "<html"
+    check "diapason: web manifest" 200 http://127.0.0.1:3103/manifest.webmanifest '"name": "Diapason"'
+    # A page of the router: Caddy answers with index.html.
+    check "diapason: page of the router" 200 http://127.0.0.1:3103/session "<html"
+    check "diapason: attribution file" 200 http://127.0.0.1:3103/samples/piano/ATTRIBUTION.txt "Alexander Holm"
+    check "diapason: piano sample" 200 http://127.0.0.1:3103/samples/piano/A4.mp3
     if [ -f data/atkuzu/atkuzu.db ]; then
         echo "ok    atkuzu: database in data/atkuzu (migrations at start-up)"
     else

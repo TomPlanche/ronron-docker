@@ -17,7 +17,7 @@ flowchart LR
   end
 
   subgraph ronron ["ronron (10.10.0.4)"]
-    apps["vps-back, site, next-site, atkuzu"]
+    apps["vps-back, site, next-site, atkuzu, diapason"]
     immich[Immich]
     forgejo[Forgejo]
     runner["Forgejo runner, Docker-in-Docker"]
@@ -52,6 +52,7 @@ flowchart LR
 | [site](https://github.com/TomPlanche/portfolio-v222) | My portfolio (SvelteKit), branch `main`. | `tomplanche.com` |
 | [next-site](https://github.com/TomPlanche/portfolio-v222) | The same portfolio, branch `next`. | `next.tomplanche.com` |
 | [atkuzu](https://tangled.org/tomplanche.com/atkuzu) | A Takuzu game with a daily puzzle (SvelteKit, SQLite, atproto OAuth). | `atkuzu.tomplanche.com` |
+| [diapason](https://git.tomplanche.com/tom/diapason) | An ear trainer for absolute and relative pitch (SvelteKit, static files, offline PWA). Caddy serves the files. It keeps no data on ronron. | `diapason.tomplanche.com` |
 | atkuzu-daily | A job that writes the daily puzzles of atkuzu. Cron runs it every hour. | None. |
 | [hairball](https://git.tomplanche.com/tom/hairball) | A job that collects my public activity (ATProto, GitHub, Last.fm) into SQLite, then writes the JSON of a calendar heatmap. Cron runs an incremental sync every 15 minutes and a full sync every 6 hours. | None. vps-back serves the calendar under `/static/hairball/`. |
 
@@ -136,4 +137,4 @@ The fonts of the site and of the Forgejo theme have a license that does not allo
 - [gouttiere-docker](https://git.tomplanche.com/tom/gouttiere-docker): the stack of the VPS: the sites of Caddy, the Beszel hub and vmagent.
 - [tom/forgejo](https://git.tomplanche.com/tom/forgejo): the theme of Forgejo.
 - [tom/dotfiles](https://git.tomplanche.com/tom/dotfiles): my shell environment (fish, starship, Zellij, git), managed with chezmoi. `just dotfiles` installs it on ronron.
-- [vps-back](https://github.com/TomPlanche/vps-back), [portfolio-v222](https://github.com/TomPlanche/portfolio-v222), [atkuzu](https://tangled.org/tomplanche.com/atkuzu), [hairball](https://git.tomplanche.com/tom/hairball): the apps.
+- [vps-back](https://github.com/TomPlanche/vps-back), [portfolio-v222](https://github.com/TomPlanche/portfolio-v222), [atkuzu](https://tangled.org/tomplanche.com/atkuzu), [diapason](https://git.tomplanche.com/tom/diapason), [hairball](https://git.tomplanche.com/tom/hairball): the apps.
